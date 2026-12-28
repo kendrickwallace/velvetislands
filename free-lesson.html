@@ -26,11 +26,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .line,.line:hover{background:transparent;color:#00544F;box-shadow:inset 0 0 0 1.5px #00625D}
 .cover{flex:0 1 240px;padding:0;border:0;background:none;cursor:pointer;transform:rotate(-1.8deg)}
 .cover img{display:block;width:100%;height:auto;box-shadow:0 12px 32px rgba(0,0,0,.4)}
-#reader{position:fixed;inset:0;z-index:20;background:#000;color:#FBF3E4;display:grid;grid-template-rows:auto 1fr;font-family:'Libre Franklin',sans-serif}
+#reader{position:fixed;inset:0;z-index:20;background:#000;color:#FBF3E4;display:flex;flex-direction:column;font-family:'Libre Franklin',sans-serif}
 #reader .bar{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid #3a3328}
 #reader b{flex:1;min-width:0;font:400 24px/1.1 'Covered By Your Grace',cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #reader .plain{min-height:44px;padding:0 16px;font-size:15px;white-space:nowrap}
-#reader iframe{width:100%;height:100%;border:0;display:block}
+/* flex, not height:100%: Safari would make it as tall as the window and push the arrows off */
+#reader iframe{flex:1 1 0;min-height:0;width:100%;border:0;display:block}
 @media (max-width:480px){.long{display:none}#reader b{font-size:21px}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
