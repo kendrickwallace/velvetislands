@@ -18,10 +18,14 @@ Paid course material must never be committed: the book, the paid lessons, brushe
 | `downloads/` | The free lesson ZIP and the book sample PDF |
 | `images/`, `video/` | Pictures and painting animations |
 
+## Branches
+
+Netlify publishes `main` to velvetislands.com. The `claude/website` branch has its own test address, <https://claude-website--velvetislands.netlify.app>, for checking changes first.
+
 ## Before going live
 
 1. **Checkout.** Put the course's Payhip link in `CHECKOUT` at the top of `site.js`.
-2. **Email form.** In Netlify, open Forms and choose "Enable form detection", then deploy again. Until then the form shows an error and the lesson stays closed. Addresses appear under Forms. Netlify only stores them; it doesn't email the visitor.
+2. **Email form.** Netlify finds the form when it deploys, as long as form detection is on under Forms. If it is off, the form shows an error and the lesson stays closed. Addresses appear under Forms. Netlify only stores them; it doesn't email the visitor.
 3. **Privacy policy.** The site collects email addresses, so add a policy and link it beside the form.
 4. **Community page.** Replace the sample posts, or leave the page out of the menu until the community exists.
 
