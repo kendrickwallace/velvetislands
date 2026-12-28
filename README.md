@@ -13,6 +13,7 @@ Paid course material must never be committed: the book, the paid lessons, brushe
 | `index.html` | Home page and course offer |
 | `community.html` | Community page. The posts are samples |
 | `free-lesson.html` | Free lesson, email form and book sample |
+| `privacy.html` | Privacy policy. Update it when a new service handles visitor data |
 | `site.js` | Buttons, animations, email form and reader window |
 | `reader/` | The page-turning reader and its page pictures |
 | `downloads/` | The free lesson ZIP and the book sample PDF |
@@ -26,7 +27,7 @@ Netlify publishes `main` to velvetislands.com. The `claude/website` branch has i
 
 1. **Checkout.** Put the course's Payhip link in `CHECKOUT` at the top of `site.js`.
 2. **Email form.** Netlify finds the form when it deploys, as long as form detection is on under Forms. If it is off, the form shows an error and the lesson stays closed. Addresses appear under Forms. Netlify only stores them; it doesn't email the visitor.
-3. **Privacy policy.** The site collects email addresses, so add a policy and link it beside the form.
+3. **Privacy policy.** Read `privacy.html` and confirm it matches what the site really does. Update it when a mailing service is chosen.
 4. **Community page.** Replace the sample posts, or leave the page out of the menu until the community exists.
 
 ## The reader
