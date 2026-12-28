@@ -6,6 +6,16 @@
   const $ = (id) => document.getElementById(id);
   const all = (s) => [...document.querySelectorAll(s)];
 
+  // ---- After paying, buyers come back to our thank-you page on whichever address they started from
+  const buyLinks = (doc) => doc.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="https://payhip.com/buy"]');
+    if (!a) return;
+    const to = new URL(a.href);
+    to.searchParams.set('success_url', location.origin + '/thank-you.html');
+    a.href = to;
+  }, true);
+  buyLinks(document);
+
   // ---- Animations start by themselves, unless the visitor prefers less motion
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   for (const b of all('[data-toggle]')) {
@@ -34,7 +44,7 @@
       reader.hidden = false;
       for (const n of behind()) n.inert = true;
       document.body.style.overflow = 'hidden';
-      frame.onload = () => frame.contentWindow.focus();
+      frame.onload = () => { buyLinks(frame.contentDocument); frame.contentWindow.focus(); };
       frame.src = 'reader/reader-' + b.dataset.read + '.html';
     };
     const close = () => {

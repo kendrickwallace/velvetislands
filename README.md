@@ -13,6 +13,7 @@ Paid course material must never be committed: the book, the paid lessons, brushe
 | `index.html` | Home page and course offer |
 | `community.html` | "Opening soon" page with an email form |
 | `free-lesson.html` | Free lesson, email form and book sample |
+| `thank-you.html` | Where Payhip sends buyers after they pay. `site.js` adds its address to each buy link |
 | `privacy.html` | Privacy policy. Update it when a new service handles visitor data |
 | `site.js` | Animations, email form and reader window |
 | `reader/` | The page-turning reader and its page pictures |
