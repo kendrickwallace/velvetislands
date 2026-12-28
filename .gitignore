@@ -1,0 +1,53 @@
+# This repo is public. Paid course material must never be committed.
+# Payhip delivers the paid files to buyers.
+
+# Course file types. Everything of these types is blocked by default.
+*.[pP][dD][fF]
+*.[zZ][iI][pP]
+*.[pP][sS][dD]
+*.[pP][sS][bB]
+*.[aA][iI]
+*.[eE][pP][uU][bB]
+*.procreate
+*.brush
+*.brushset
+*.brushlibrary
+*.abr
+*.swatches
+*.ase
+*.aco
+
+# Course folders, in case one is copied in. This also covers their pictures.
+Velvet-Islands-Course/
+Digital-Lessons/
+Editorial-Review/
+Payhip/
+RETIRED/
+Individual Brushes/
+Sources/
+paid/
+
+# Loose pictures from the paid lessons
+Palette.png
+Black-Velvet.png
+Nap.png
+Velvet-Nap.png
+*-Nap.png
+*-Tip.png
+
+# The only downloads that may be public. Add a free file here by its exact name.
+!/downloads/Velvet-Islands-Free-Gardenia-Lesson.zip
+!/downloads/Velvet-Islands-Foundation-Sample.pdf
+!/downloads/Velvet-Islands-Gardenia-Free-Sample.zip
+
+# Passwords and keys
+.env
+.env.*
+*.pem
+*.key
+
+# Computer clutter
+.DS_Store
+.netlify/
+node_modules/
+__pycache__/
