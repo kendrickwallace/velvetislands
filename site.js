@@ -6,12 +6,12 @@
   const $ = (id) => document.getElementById(id);
   const all = (s) => [...document.querySelectorAll(s)];
 
-  // ---- After paying, buyers come back to our thank-you page on whichever address they started from
+  // ---- After Payhip's checkout, people come back to us, on whichever address they started from
   const buyLinks = (doc) => doc.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="https://payhip.com/buy"]');
     if (!a) return;
     const to = new URL(a.href);
-    to.searchParams.set('success_url', location.origin + '/thank-you.html');
+    to.searchParams.set('success_url', location.origin + (to.searchParams.get('link') === 'TCUyF' ? '/free-lesson.html?lesson=open' : '/thank-you.html'));
     a.href = to;
   }, true);
   buyLinks(document);
@@ -62,12 +62,26 @@
     addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.data === 'close-reader') close(); });
   }
 
-  // ---- Email forms: Netlify saves the address, then the page moves on
+  // ---- The free lesson opens when someone comes back from its Payhip checkout, and stays open in that browser
   const KEY = 'velvet-islands-lesson';
-  const lesson = $('lesson-form');
-  const unlock = () => { lesson.hidden = $('lesson-intro').hidden = true; $('lesson-open').hidden = false; };
-  if (lesson) try { if (localStorage.getItem(KEY)) unlock(); } catch { /* storage is off: ask again next time */ }
+  if ($('lesson-get')) {
+    const back = new URLSearchParams(location.search).get('lesson') === 'open';
+    let before = false;
+    try {
+      if (back) localStorage.setItem(KEY, '1');
+      before = !!localStorage.getItem(KEY);
+    } catch { /* storage is off: the lesson still opens this time */ }
+    if (back || before) {
+      $('lesson-get').hidden = $('lesson-intro').hidden = true;
+      $('lesson-open').hidden = false;
+    }
+    if (back) {
+      history.replaceState(null, '', location.pathname);
+      $('lesson-open').scrollIntoView({ block: 'center' });
+    }
+  }
 
+  // ---- The community form: Netlify saves the address, then the page says thank you
   for (const form of all('[data-signup]')) form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const button = form.querySelector('[type=submit]');
@@ -83,14 +97,8 @@
         });
         if (!r.ok) throw new Error(r.status);
       }
-      if (form === lesson) {
-        try { localStorage.setItem(KEY, '1'); } catch { /* fine without it */ }
-        unlock();
-        $('lesson-open').querySelector('button').focus();
-      } else {
-        form.hidden = true;
-        form.parentElement.querySelector('[data-done]').hidden = false;
-      }
+      form.hidden = true;
+      form.parentElement.querySelector('[data-done]').hidden = false;
     } catch {
       error.textContent = "That didn't go through. Please try again, or write to info@velvetislands.com.";
       error.hidden = false;

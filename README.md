@@ -12,7 +12,7 @@ Paid course material must never be committed: the book, the paid lessons, brushe
 |---|---|
 | `index.html` | Home page and course offer |
 | `community.html` | "Opening soon" page with an email form |
-| `free-lesson.html` | Free lesson, email form and book sample |
+| `free-lesson.html` | Free lesson and book sample |
 | `thank-you.html` | Where Payhip sends buyers after they pay. `site.js` adds its address to each buy link |
 | `privacy.html` | Privacy policy. Update it when a new service handles visitor data |
 | `site.js` | Animations, email form and reader window |
@@ -27,17 +27,18 @@ Netlify publishes `main` to velvetislands.com. The `claude/website` branch has i
 ## Before going live
 
 1. **Checkout.** Every buy button links straight to Payhip's checkout, `https://payhip.com/buy?link=j7DlO`. To change the product, replace `j7DlO` in the HTML pages and in `reader/`. Place one real order before launch.
-2. **Email form.** Netlify finds the form when it deploys, as long as form detection is on under Forms. If it is off, the form shows an error and the lesson stays closed. Addresses appear under Forms, in `free-lesson` and `community-list`. Netlify only stores them; it doesn't email the visitor.
-3. **Privacy policy.** Read `privacy.html` and confirm it matches what the site really does. Update it when a mailing service is chosen.
+2. **Free lesson.** Its button goes to the free Payhip product `TCUyF`. Payhip collects the email address and sends the files, then brings people back to `free-lesson.html?lesson=open`, which opens the reader.
+3. **Community form.** Netlify stores these addresses under Forms, in `community-list`, as long as form detection is on. It doesn't email the visitor.
+4. **Privacy policy.** Read `privacy.html` and confirm it matches what the site really does. Update it when a mailing service is chosen.
 
 ## The reader
 
 The page turn is StPageFlip 2.0.7 and the zoom is Panzoom 4.6.2. Both are MIT licensed and are inside the reader files with their notices. The reader shows pictures of pages, so the downloads stay available for people who use a screen reader.
 
-The email form is a light gate: the free files can be opened directly by anyone who knows their address.
+The Payhip step is a light gate: the free files can be opened directly by anyone who knows their address.
 
 ## Look at it on your own computer
 
     python3 -m http.server 8123
 
-Then open <http://localhost:8123>. The email form only works on Netlify.
+Then open <http://localhost:8123>. The community form only works on Netlify.
