@@ -14,7 +14,6 @@
     if (p) p.hidden = false;
   };
   for (const b of all('[data-buy]')) b.addEventListener('click', () => { if (CHECKOUT) location.href = CHECKOUT; else say(b); });
-  for (const b of all('[data-say]')) b.addEventListener('click', () => say(b));
 
   // ---- Animations start by themselves, unless the visitor prefers less motion
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,12 +30,6 @@
     if (!still) v.play().catch(() => {});
     label();
   }
-
-  // ---- Community: filter by topic
-  for (const b of all('.topic')) b.addEventListener('click', () => {
-    for (const o of all('.topic')) o.setAttribute('aria-pressed', o === b);
-    for (const p of all('[data-post]')) p.hidden = b.dataset.topic !== 'All' && p.dataset.post !== b.dataset.topic;
-  });
 
   // ---- The page-turning reader, over the page
   const reader = $('reader');
@@ -69,35 +62,39 @@
     addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.data === 'close-reader') close(); });
   }
 
-  // ---- Free lesson: Netlify saves the email address, then the lesson opens
-  const form = $('lesson-form');
-  if (form) {
-    const KEY = 'velvet-islands-lesson';
-    const unlock = () => { form.hidden = $('lesson-intro').hidden = true; $('lesson-open').hidden = false; };
-    try { if (localStorage.getItem(KEY)) unlock(); } catch { /* storage is off: ask again next time */ }
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const button = form.querySelector('[type=submit]');
-      const error = $('form-error');
-      error.hidden = true;
-      button.disabled = true;
-      try {
-        if (!PREVIEW) {
-          const r = await fetch('/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(new FormData(form)).toString(),
-          });
-          if (!r.ok) throw new Error(r.status);
-        }
+  // ---- Email forms: Netlify saves the address, then the page moves on
+  const KEY = 'velvet-islands-lesson';
+  const lesson = $('lesson-form');
+  const unlock = () => { lesson.hidden = $('lesson-intro').hidden = true; $('lesson-open').hidden = false; };
+  if (lesson) try { if (localStorage.getItem(KEY)) unlock(); } catch { /* storage is off: ask again next time */ }
+
+  for (const form of all('[data-signup]')) form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('[type=submit]');
+    const error = form.querySelector('[data-error]');
+    error.hidden = true;
+    button.disabled = true;
+    try {
+      if (!PREVIEW) {
+        const r = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+        if (!r.ok) throw new Error(r.status);
+      }
+      if (form === lesson) {
         try { localStorage.setItem(KEY, '1'); } catch { /* fine without it */ }
         unlock();
         $('lesson-open').querySelector('button').focus();
-      } catch {
-        error.textContent = "That didn't go through. Please try again, or write to info@velvetislands.com.";
-        error.hidden = false;
+      } else {
+        form.hidden = true;
+        form.parentElement.querySelector('[data-done]').hidden = false;
       }
-      button.disabled = false;
-    });
-  }
+    } catch {
+      error.textContent = "That didn't go through. Please try again, or write to info@velvetislands.com.";
+      error.hidden = false;
+    }
+    button.disabled = false;
+  });
 }
