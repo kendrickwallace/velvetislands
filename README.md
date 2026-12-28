@@ -1,2 +1,38 @@
-# velvetislands
-Velvet Islands Website Public Repo
+# velvetislands.com
+
+A static site: plain HTML, pictures and one small script. There is nothing to install or build. Netlify serves this folder as it is.
+
+## This repo is public
+
+Paid course material must never be committed: the book, the paid lessons, brushes, swatches, velvet textures and templates. Payhip delivers those. `.gitignore` blocks them by file type and folder name, but it can't stop files uploaded through GitHub's website.
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| `index.html` | Home page and course offer |
+| `community.html` | Community page. The posts are samples |
+| `free-lesson.html` | Free lesson, email form and book sample |
+| `site.js` | Buttons, animations, email form and reader window |
+| `reader/` | The page-turning reader and its page pictures |
+| `downloads/` | The free lesson ZIP and the book sample PDF |
+| `images/`, `video/` | Pictures and painting animations |
+
+## Before going live
+
+1. **Checkout.** Put the course's Payhip link in `CHECKOUT` at the top of `site.js`.
+2. **Email form.** In Netlify, open Forms and choose "Enable form detection", then deploy again. Until then the form shows an error and the lesson stays closed. Addresses appear under Forms. Netlify only stores them; it doesn't email the visitor.
+3. **Privacy policy.** The site collects email addresses, so add a policy and link it beside the form.
+4. **Community page.** Replace the sample posts, or leave the page out of the menu until the community exists.
+
+## The reader
+
+The page turn is StPageFlip 2.0.7 and the zoom is Panzoom 4.6.2. Both are MIT licensed and are inside the reader files with their notices. The reader shows pictures of pages, so the downloads stay available for people who use a screen reader.
+
+The email form is a light gate: the free files can be opened directly by anyone who knows their address.
+
+## Look at it on your own computer
+
+    python3 -m http.server 8123
+
+Then open <http://localhost:8123>. The email form only works on Netlify.

@@ -1,0 +1,17 @@
+# Static site: no build step and no server code.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Reader pages have a fingerprint in their names, so a changed page is a new file.
+[[headers]]
+  for = "/reader/pages/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
