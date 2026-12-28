@@ -1,19 +1,10 @@
 // Velvet Islands. One small script for every page; no libraries.
 {
-  // The course's Payhip link. While this is empty, the buy buttons say that checkout opens soon.
-  const CHECKOUT = '';
   // true only in the private preview, where forms and downloads can't work.
   const PREVIEW = false;
 
   const $ = (id) => document.getElementById(id);
   const all = (s) => [...document.querySelectorAll(s)];
-
-  // ---- Buttons whose destination isn't ready show the note beside or below them
-  const say = (b) => {
-    const p = b.parentElement.querySelector('[data-status]') || b.closest('section').querySelector('[data-status]');
-    if (p) p.hidden = false;
-  };
-  for (const b of all('[data-buy]')) b.addEventListener('click', () => { if (CHECKOUT) location.href = CHECKOUT; else say(b); });
 
   // ---- Animations start by themselves, unless the visitor prefers less motion
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -57,7 +48,6 @@
     };
     for (const b of all('[data-read]')) b.addEventListener('click', () => open(b));
     $('reader-close').addEventListener('click', close);
-    reader.querySelector('a').addEventListener('click', close);
     addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
     addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.data === 'close-reader') close(); });
   }
