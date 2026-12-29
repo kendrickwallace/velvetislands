@@ -62,6 +62,38 @@
     addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.data === 'close-reader') close(); });
   }
 
+  // ---- The detailed descriptions open over the page. Each is also a page of its own, used if anything fails here
+  let sheet = null;
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('a[data-details]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.HTMLDialogElement) return;
+    e.preventDefault();
+    try {
+      const r = await fetch(a.href);
+      const text = r.ok && new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('.details');
+      if (!text) throw new Error(r.status);
+      if (!sheet) {
+        sheet = document.createElement('dialog');
+        sheet.id = 'details';
+        sheet.setAttribute('aria-labelledby', 'details-title');
+        sheet.innerHTML = '<div class="bar"><b id="details-title"></b><button type="button">Close</button></div><div class="scroll" tabindex="0"></div>';
+        document.body.append(sheet);
+        sheet.querySelector('button').addEventListener('click', () => sheet.close());
+        sheet.addEventListener('click', (c) => { if (c.target === sheet) sheet.close(); });
+        sheet.addEventListener('close', () => { document.body.style.overflow = ''; });
+      }
+      const box = sheet.querySelector('.scroll');
+      sheet.querySelector('b').textContent = a.dataset.details;
+      box.replaceChildren(document.adoptNode(text));
+      if (!sheet.open) sheet.showModal();
+      document.body.style.overflow = 'hidden';
+      box.scrollTop = 0;
+      box.focus({ preventScroll: true });
+    } catch {
+      location.href = a.href;
+    }
+  });
+
   // ---- The free lesson opens when someone comes back from its Payhip checkout, and stays open in that browser
   const KEY = 'velvet-islands-lesson';
   if ($('lesson-get')) {
