@@ -10,8 +10,7 @@ Paid course material must never be committed: the book, the paid lessons, brushe
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page and course offer |
-| `community.html` | "Opening soon" page with an email form |
+| `index.html` | Home page, course offer and community signup |
 | `free-lesson.html` | Free lesson and book sample |
 | `thank-you.html` | Where Payhip sends buyers after they pay. `site.js` adds its address to each buy link |
 | `privacy.html` | Privacy policy. Update it when a new service handles visitor data |
@@ -24,6 +23,10 @@ Paid course material must never be committed: the book, the paid lessons, brushe
 
 Netlify publishes `main` to velvetislands.com. The `claude/website` branch has its own test address, <https://claude-website--velvetislands.netlify.app>, for checking changes first.
 
+## Community page
+
+There isn't one yet. The old "opening soon" page is in this repo's history (`community.html`, before December 29, 2026). When the community is ready, remove the two redirects in `netlify.toml`.
+
 ## Quotes in styles
 
 Netlify rewrites links to our own pages, and it breaks a `style` that has quote marks inside it. Write font names in `style` attributes without quotes: `font-family: Libre Franklin`.
@@ -32,7 +35,7 @@ Netlify rewrites links to our own pages, and it breaks a `style` that has quote 
 
 1. **Checkout.** Every buy button links straight to Payhip's checkout, `https://payhip.com/buy?link=j7DlO`. To change the product, replace `j7DlO` in the HTML pages and in `reader/`. Place one real order before launch.
 2. **Free lesson.** Its button goes to the free Payhip product `TCUyF`. Payhip collects the email address and sends the files, then brings people back to `free-lesson.html?lesson=open`, which opens the reader.
-3. **Community form.** Netlify stores these addresses under Forms, in `community-list`, as long as form detection is on. It doesn't email the visitor.
+3. **Community form.** It is on the home page. Netlify stores these addresses under Forms, in `community-list`, as long as form detection is on. It doesn't email the visitor.
 4. **Privacy policy.** Read `privacy.html` and confirm it matches what the site really does. Update it when a mailing service is chosen.
 
 ## The reader

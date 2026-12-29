@@ -15,3 +15,14 @@
   for = "/reader/pages/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The community page isn't ready, so its old address leads to the signup on the home page.
+[[redirects]]
+  from = "/community.html"
+  to = "/#community"
+  status = 302
+
+[[redirects]]
+  from = "/community"
+  to = "/#community"
+  status = 302
