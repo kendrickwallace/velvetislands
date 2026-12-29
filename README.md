@@ -24,6 +24,10 @@ Paid course material must never be committed: the book, the paid lessons, brushe
 
 Netlify publishes `main` to velvetislands.com. The `claude/website` branch has its own test address, <https://claude-website--velvetislands.netlify.app>, for checking changes first.
 
+## Quotes in styles
+
+Netlify rewrites links to our own pages, and it breaks a `style` that has quote marks inside it. Write font names in `style` attributes without quotes: `font-family: Libre Franklin`.
+
 ## Before going live
 
 1. **Checkout.** Every buy button links straight to Payhip's checkout, `https://payhip.com/buy?link=j7DlO`. To change the product, replace `j7DlO` in the HTML pages and in `reader/`. Place one real order before launch.
